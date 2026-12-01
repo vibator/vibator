@@ -82,6 +82,26 @@ const findings = await runRule(rule, {
 });
 ```
 
+## Shared rules
+
+vibator ships no rules. [@vibator/rules](https://github.com/vibator/rules) is a
+plugin package with the rules that come out the same in every project: Markdown
+format and accessibility, accessible built pages, TSDoc coverage, and plain-text
+checks.
+
+```sh
+npm install --save-dev @vibator/rules
+```
+
+```json
+{
+  "plugins": ["@vibator/rules/markdown", "@vibator/rules/text"]
+}
+```
+
+Each domain of the package is a plugin. A project loads the domains it uses and
+keeps the rules that are its own in `.vibator/`.
+
 ## Docs
 
 The guides are in [docs/guide](./docs/guide), and the site
